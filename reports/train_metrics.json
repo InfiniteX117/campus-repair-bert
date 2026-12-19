@@ -1,0 +1,1267 @@
+{
+  "timestamp": "2026-12-19T13:30:38",
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.57.3",
+    "device": "cpu",
+    "gpu": null,
+    "gpu_memory_gb": null,
+    "cuda": null,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 20
+  },
+  "config": {
+    "max_len": 128,
+    "batch_size": 8,
+    "epochs": 8,
+    "learning_rate": 2e-05,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "lambda_ner": 1.0,
+    "lambda_cls": 0.5,
+    "dropout": 0.3,
+    "grad_clip": 1.0,
+    "seed": 42,
+    "hidden_size": 256
+  },
+  "base_model": "bert-base-chinese",
+  "train_samples": 387,
+  "val_samples": 48,
+  "test_samples": 49,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.725468128842593,
+      "val_loss": 1.9278006553649902,
+      "ner_token_accuracy": 0.815845824411135,
+      "ner_macro_f1": 0.231811697574893,
+      "category_accuracy": 0.2916666666666667,
+      "category_macro_f1": 0.10231397459165155,
+      "severity_accuracy": 0.6041666666666666,
+      "severity_macro_f1": 0.2510822510822511,
+      "score": 0.19506930774959855,
+      "seconds": 32.2,
+      "val_metrics": {
+        "loss": 1.9278006553649902,
+        "ner": {
+          "token_accuracy": 0.815845824411135,
+          "macro_f1": 0.231811697574893,
+          "per_class": {
+            "B-LOC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 0.8643617021276596,
+              "recall": 1.0,
+              "f1": 0.927246790299572,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.2916666666666667,
+          "macro_f1": 0.10231397459165155,
+          "per_class": {
+            "水管维修": {
+              "precision": 0.32142857142857145,
+              "recall": 0.9,
+              "f1": 0.4736842105263158,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 0.25,
+              "recall": 0.5555555555555556,
+              "f1": 0.3448275862068966,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 0.6041666666666666,
+          "macro_f1": 0.2510822510822511,
+          "per_class": {
+            "紧急": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 9
+            },
+            "普通": {
+              "precision": 0.6041666666666666,
+              "recall": 1.0,
+              "f1": 0.7532467532467533,
+              "support": 29
+            },
+            "不急": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.6567840067915214,
+      "val_loss": 1.296344002087911,
+      "ner_token_accuracy": 0.9935760171306209,
+      "ner_macro_f1": 0.9823200992555832,
+      "category_accuracy": 0.6458333333333334,
+      "category_macro_f1": 0.3951388888888889,
+      "severity_accuracy": 0.7083333333333334,
+      "severity_macro_f1": 0.5066137566137566,
+      "score": 0.6280242482527428,
+      "seconds": 31.58,
+      "val_metrics": {
+        "loss": 1.296344002087911,
+        "ner": {
+          "token_accuracy": 0.9935760171306209,
+          "macro_f1": 0.9823200992555832,
+          "per_class": {
+            "B-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 1.0,
+              "recall": 0.9375,
+              "f1": 0.967741935483871,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 0.9375,
+              "recall": 0.9868421052631579,
+              "f1": 0.9615384615384615,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.6458333333333334,
+          "macro_f1": 0.3951388888888889,
+          "per_class": {
+            "水管维修": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.7499999999999999,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.44,
+              "recall": 1.0,
+              "f1": 0.6111111111111112,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 0.7272727272727273,
+              "recall": 0.8888888888888888,
+              "f1": 0.7999999999999999,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 0.7083333333333334,
+          "macro_f1": 0.5066137566137566,
+          "per_class": {
+            "紧急": {
+              "precision": 1.0,
+              "recall": 0.5555555555555556,
+              "f1": 0.7142857142857143,
+              "support": 9
+            },
+            "普通": {
+              "precision": 0.6744186046511628,
+              "recall": 1.0,
+              "f1": 0.8055555555555556,
+              "support": 29
+            },
+            "不急": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2228273430535959,
+      "val_loss": 0.9775258004665375,
+      "ner_token_accuracy": 0.9989293361884368,
+      "ner_macro_f1": 0.9983660130718954,
+      "category_accuracy": 0.75,
+      "category_macro_f1": 0.4411479325272429,
+      "severity_accuracy": 0.8541666666666666,
+      "severity_macro_f1": 0.7846153846153846,
+      "score": 0.741376443404841,
+      "seconds": 29.96,
+      "val_metrics": {
+        "loss": 0.9775258004665375,
+        "ner": {
+          "token_accuracy": 0.9989293361884368,
+          "macro_f1": 0.9983660130718954,
+          "per_class": {
+            "B-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 0.987012987012987,
+              "recall": 1.0,
+              "f1": 0.9934640522875817,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.75,
+          "macro_f1": 0.4411479325272429,
+          "per_class": {
+            "水管维修": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.6111111111111112,
+              "recall": 1.0,
+              "f1": 0.7586206896551725,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 0.6923076923076923,
+              "recall": 1.0,
+              "f1": 0.8181818181818181,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 0.8541666666666666,
+          "macro_f1": 0.7846153846153846,
+          "per_class": {
+            "紧急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            },
+            "普通": {
+              "precision": 0.8055555555555556,
+              "recall": 1.0,
+              "f1": 0.8923076923076924,
+              "support": 29
+            },
+            "不急": {
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615384615384615,
+              "support": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.9106374042594771,
+      "val_loss": 0.7518311738967896,
+      "ner_token_accuracy": 0.9989293361884368,
+      "ner_macro_f1": 0.9983660130718954,
+      "category_accuracy": 0.7708333333333334,
+      "category_macro_f1": 0.502562554192989,
+      "severity_accuracy": 0.9583333333333334,
+      "severity_macro_f1": 0.9547619047619048,
+      "score": 0.8185634906755964,
+      "seconds": 29.19,
+      "val_metrics": {
+        "loss": 0.7518311738967896,
+        "ner": {
+          "token_accuracy": 0.9989293361884368,
+          "macro_f1": 0.9983660130718954,
+          "per_class": {
+            "B-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 0.987012987012987,
+              "recall": 1.0,
+              "f1": 0.9934640522875817,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.7708333333333334,
+          "macro_f1": 0.502562554192989,
+          "per_class": {
+            "水管维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.6875,
+              "recall": 1.0,
+              "f1": 0.8148148148148148,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 0.6428571428571429,
+              "recall": 1.0,
+              "f1": 0.782608695652174,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.923076923076923,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 0.9583333333333334,
+          "macro_f1": 0.9547619047619048,
+          "per_class": {
+            "紧急": {
+              "precision": 0.8181818181818182,
+              "recall": 1.0,
+              "f1": 0.9,
+              "support": 9
+            },
+            "普通": {
+              "precision": 1.0,
+              "recall": 0.9310344827586207,
+              "f1": 0.9642857142857143,
+              "support": 29
+            },
+            "不急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7148470778489914,
+      "val_loss": 0.5741706987222036,
+      "ner_token_accuracy": 1.0,
+      "ner_macro_f1": 1.0,
+      "category_accuracy": 0.8125,
+      "category_macro_f1": 0.5821392737697085,
+      "severity_accuracy": 1.0,
+      "severity_macro_f1": 1.0,
+      "score": 0.8607130912565695,
+      "seconds": 29.23,
+      "val_metrics": {
+        "loss": 0.5741706987222036,
+        "ner": {
+          "token_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "B-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.8125,
+          "macro_f1": 0.5821392737697085,
+          "per_class": {
+            "水管维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.7857142857142857,
+              "recall": 1.0,
+              "f1": 0.88,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 0.6428571428571429,
+              "recall": 1.0,
+              "f1": 0.782608695652174,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.923076923076923,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "紧急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            },
+            "普通": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 29
+            },
+            "不急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5961387562505343,
+      "val_loss": 0.4798470238844554,
+      "ner_token_accuracy": 1.0,
+      "ner_macro_f1": 1.0,
+      "category_accuracy": 0.8125,
+      "category_macro_f1": 0.6077619843924191,
+      "severity_accuracy": 1.0,
+      "severity_macro_f1": 1.0,
+      "score": 0.869253994797473,
+      "seconds": 30.53,
+      "val_metrics": {
+        "loss": 0.4798470238844554,
+        "ner": {
+          "token_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "B-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.8125,
+          "macro_f1": 0.6077619843924191,
+          "per_class": {
+            "水管维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.7333333333333333,
+              "recall": 1.0,
+              "f1": 0.846153846153846,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 0.6428571428571429,
+              "recall": 1.0,
+              "f1": 0.782608695652174,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.33333333333333337,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "紧急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            },
+            "普通": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 29
+            },
+            "不急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5209667222136367,
+      "val_loss": 0.426432008544604,
+      "ner_token_accuracy": 1.0,
+      "ner_macro_f1": 1.0,
+      "category_accuracy": 0.8958333333333334,
+      "category_macro_f1": 0.7522619047619048,
+      "severity_accuracy": 1.0,
+      "severity_macro_f1": 1.0,
+      "score": 0.917420634920635,
+      "seconds": 29.72,
+      "val_metrics": {
+        "loss": 0.426432008544604,
+        "ner": {
+          "token_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "B-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.8958333333333334,
+          "macro_f1": 0.7522619047619048,
+          "per_class": {
+            "水管维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.7857142857142857,
+              "recall": 1.0,
+              "f1": 0.88,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 0.8181818181818182,
+              "recall": 1.0,
+              "f1": 0.9,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "紧急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            },
+            "普通": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 29
+            },
+            "不急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4756150394293073,
+      "val_loss": 0.4096585859855016,
+      "ner_token_accuracy": 1.0,
+      "ner_macro_f1": 1.0,
+      "category_accuracy": 0.9583333333333334,
+      "category_macro_f1": 0.8333333333333333,
+      "severity_accuracy": 1.0,
+      "severity_macro_f1": 1.0,
+      "score": 0.9444444444444443,
+      "seconds": 30.73,
+      "val_metrics": {
+        "loss": 0.4096585859855016,
+        "ner": {
+          "token_accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "B-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-LOC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 325
+            },
+            "B-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 48
+            },
+            "I-FAC": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 76
+            }
+          },
+          "total_tokens": 934
+        },
+        "category": {
+          "accuracy": 0.9583333333333334,
+          "macro_f1": 0.8333333333333333,
+          "per_class": {
+            "水管维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "电力维修": {
+              "precision": 0.8461538461538461,
+              "recall": 1.0,
+              "f1": 0.9166666666666666,
+              "support": 11
+            },
+            "木工维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            },
+            "暖通维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "网络维修": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.7499999999999999,
+              "support": 5
+            },
+            "保洁卫生": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            },
+            "电梯维修": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "其他报修": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          }
+        },
+        "severity": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "紧急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            },
+            "普通": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 29
+            },
+            "不急": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            }
+          }
+        }
+      }
+    }
+  ],
+  "best_epoch": 8,
+  "best_val_metrics": {
+    "loss": 0.4096585859855016,
+    "ner": {
+      "token_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "B-LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 48
+        },
+        "I-LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 325
+        },
+        "B-FAC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 48
+        },
+        "I-FAC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 76
+        }
+      },
+      "total_tokens": 934
+    },
+    "category": {
+      "accuracy": 0.9583333333333334,
+      "macro_f1": 0.8333333333333333,
+      "per_class": {
+        "水管维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "电力维修": {
+          "precision": 0.8461538461538461,
+          "recall": 1.0,
+          "f1": 0.9166666666666666,
+          "support": 11
+        },
+        "木工维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "暖通维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "网络维修": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "support": 5
+        },
+        "保洁卫生": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "电梯维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "其他报修": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "severity": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "紧急": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "普通": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 29
+        },
+        "不急": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        }
+      }
+    }
+  },
+  "test_metrics": {
+    "loss": 0.4190154817639565,
+    "ner": {
+      "token_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "B-LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 49
+        },
+        "I-LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 343
+        },
+        "B-FAC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 49
+        },
+        "I-FAC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 70
+        }
+      },
+      "total_tokens": 973
+    },
+    "category": {
+      "accuracy": 0.9591836734693877,
+      "macro_f1": 0.8237179487179487,
+      "per_class": {
+        "水管维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "电力维修": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "support": 12
+        },
+        "木工维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "暖通维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "网络维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "保洁卫生": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "电梯维修": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "其他报修": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "severity": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "紧急": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "普通": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 23
+        },
+        "不急": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        }
+      }
+    }
+  },
+  "field_accuracy": {
+    "location_accuracy": 1.0,
+    "facility_accuracy": 1.0,
+    "category_accuracy": 0.9591836734693877,
+    "severity_accuracy": 1.0,
+    "full_match_accuracy": 0.9591836734693877
+  }
+}

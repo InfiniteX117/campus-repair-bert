@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园智能报修系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>🏫 校园智能报修系统</h1>
+      <p class="subtitle">基于自然语言处理 · 输入问题描述，自动识别报修信息</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="column-main">
+      <div class="card">
+        <div class="card-header">
+          <h2>📝 描述你的问题</h2>
+          <p class="hint">用自然语言描述故障，系统将自动识别地点、设施、分类和紧急程度</p>
+        </div>
+        <div class="field">
+          <textarea id="description" maxlength="128" rows="4" placeholder="例如：第一食堂一楼洗手池下水道堵了 / 6号宿舍134室的空调坏了"></textarea>
+          <div class="char-counter"><span id="charCount">0</span>/128</div>
+        </div>
+        <div class="actions">
+          <button id="extractBtn" class="btn btn-primary" type="button">🔍 智能提取</button>
+          <button id="exampleBtn" class="btn btn-ghost" type="button">💡 快速示例</button>
+        </div>
+        <p id="extractError" class="message error" hidden></p>
+      </div>
+
+      <div class="card" id="resultCard" hidden>
+        <div class="card-header">
+          <h2>📋 识别结果</h2>
+          <p class="hint">系统自动提取的报修信息，你可以修改后提交</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <div class="label-row">
+              <label for="location">📍 报修地点</label>
+              <span class="badge" id="locationBadge">置信度 —</span>
+            </div>
+            <input id="location" type="text" maxlength="64" placeholder="例如：第一食堂一楼">
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="facility">🔧 故障设施</label>
+              <span class="badge" id="facilityBadge">置信度 —</span>
+            </div>
+            <input id="facility" type="text" maxlength="64" placeholder="例如：下水道">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="category">📁 报修分类</label>
+            <select id="category">
+              <option value="水管维修">水管维修</option>
+              <option value="电力维修">电力维修</option>
+              <option value="木工维修">木工维修</option>
+              <option value="电梯维修">电梯维修</option>
+              <option value="暖通维修">暖通维修</option>
+              <option value="网络维修">网络维修</option>
+              <option value="保洁卫生">保洁卫生</option>
+              <option value="其他报修">其他报修</option>
+            </select>
+            <span class="badge" id="categoryBadge">置信度 —</span>
+          </div>
+          <div class="field">
+            <label>⚠️ 紧急程度</label>
+            <div class="severity-group" id="severityGroup" role="group" aria-label="紧急程度">
+              <button type="button" class="severity-btn" data-key="urgent" data-label="紧急">
+                <span class="severity-label">紧急</span>
+                <span class="severity-pct" data-key="urgent">0%</span>
+              </button>
+              <button type="button" class="severity-btn" data-key="normal" data-label="普通">
+                <span class="severity-label">普通</span>
+                <span class="severity-pct" data-key="normal">0%</span>
+              </button>
+              <button type="button" class="severity-btn" data-key="low" data-label="不急">
+                <span class="severity-label">不急</span>
+                <span class="severity-pct" data-key="low">0%</span>
+              </button>
+            </div>
+            <div class="confidence-row" id="severityConfidence">
+              <span class="badge" data-key="urgent">紧急 0%</span>
+              <span class="badge" data-key="normal">普通 0%</span>
+              <span class="badge" data-key="low">不急 0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="reporter">👤 报修人</label>
+            <input id="reporter" type="text" maxlength="32" placeholder="请输入姓名（选填）">
+          </div>
+          <div class="field">
+            <label for="phone">📞 联系方式</label>
+            <input id="phone" type="text" maxlength="32" placeholder="手机号/工号（选填）">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" class="btn btn-success" type="button">✅ 提交报修</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button">🔄 重置</button>
+        </div>
+        <p id="submitError" class="message error" hidden></p>
+        <p id="submitSuccess" class="message success" hidden></p>
+      </div>
+    </section>
+
+    <aside class="column-side">
+      <div class="card">
+        <div class="card-header card-header-row">
+          <h2>📋 最近报修记录</h2>
+          <button id="refreshBtn" class="btn btn-mini" type="button">🔄 刷新</button>
+        </div>
+        <div id="ticketList" class="ticket-list">
+          <p class="empty">暂无报修记录</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>📊 统计概览</h2>
+        </div>
+        <div class="total-view">
+          <div id="totalCount" class="total-count">0</div>
+          <div class="total-label">总报修数</div>
+        </div>
+        <h3 class="stats-title">报修分类</h3>
+        <div id="categoryStats" class="bars"></div>
+        <h3 class="stats-title">紧急程度</h3>
+        <div id="severityStats" class="bars"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">自然语言处理课程设计 · 校园智能报修系统 2026</footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

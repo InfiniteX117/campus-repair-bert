@@ -1,0 +1,52 @@
+{
+  "total": 484,
+  "train": 387,
+  "val": 48,
+  "test": 49,
+  "by_category": {
+    "plumbing": 98,
+    "electrical": 115,
+    "carpentry": 89,
+    "elevator": 37,
+    "hvac": 62,
+    "network": 51,
+    "cleaning": 32
+  },
+  "by_category_split": {
+    "train": {
+      "plumbing": 78,
+      "electrical": 92,
+      "carpentry": 71,
+      "elevator": 29,
+      "hvac": 50,
+      "network": 41,
+      "cleaning": 26
+    },
+    "val": {
+      "plumbing": 10,
+      "electrical": 11,
+      "network": 5,
+      "carpentry": 9,
+      "elevator": 4,
+      "hvac": 6,
+      "cleaning": 3
+    },
+    "test": {
+      "plumbing": 10,
+      "carpentry": 9,
+      "electrical": 12,
+      "elevator": 4,
+      "network": 5,
+      "hvac": 6,
+      "cleaning": 3
+    }
+  },
+  "by_severity": {
+    "normal": 247,
+    "low": 100,
+    "urgent": 137
+  },
+  "buildings": 76,
+  "facilities": 58,
+  "templates": 76
+}

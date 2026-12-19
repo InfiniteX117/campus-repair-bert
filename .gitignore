@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-tmp/
+pytest-tmp/
+
+# 虚拟环境 / 本地缓存 / 临时文件
+.venv/
+venv/
+.pip-cache/
+.tmp/
+.tmp2/
+.tmp3/
+hf-cache/
+*.log
+
+# 大型模型权重（由训练生成或从 GitHub Release 下载）
+models/base/
+models/repair-bert/model.pt
+models/_smoke/
+models/_*/
+
+# 运行时数据（用户提交的工单）
+data/tickets.json
+data/tickets.json.tmp
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,134 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.7.1+cpu",
+    "transformers": "4.57.3",
+    "device": "cpu",
+    "gpu": null,
+    "gpu_memory_gb": null,
+    "cuda": null,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 20
+  },
+  "best_epoch": 8,
+  "test_metrics": {
+    "loss": 0.4190154817639565,
+    "ner": {
+      "token_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "B-LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 49
+        },
+        "I-LOC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 343
+        },
+        "B-FAC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 49
+        },
+        "I-FAC": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 70
+        }
+      },
+      "total_tokens": 973
+    },
+    "category": {
+      "accuracy": 0.9591836734693877,
+      "macro_f1": 0.8237179487179487,
+      "per_class": {
+        "水管维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "电力维修": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "support": 12
+        },
+        "木工维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "暖通维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "网络维修": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "保洁卫生": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "电梯维修": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "其他报修": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    },
+    "severity": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "紧急": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "普通": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 23
+        },
+        "不急": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        }
+      }
+    }
+  },
+  "field_accuracy": {
+    "location_accuracy": 1.0,
+    "facility_accuracy": 1.0,
+    "category_accuracy": 0.9591836734693877,
+    "severity_accuracy": 1.0,
+    "full_match_accuracy": 0.9591836734693877
+  }
+}
